@@ -47,6 +47,7 @@ export default function DetailSheet({ detail, selectedSegmentId, activeCorridorI
         <h2>{corridor.name}</h2>
         <p className="corridor-route">{corridor.route}</p>
         <p className="sheet-note">{corridor.summary}</p>
+        <div className="why-card"><b>为什么值得关注</b><span>{corridor.axis === "vertical" ? "它把跨区域的南北城市群组织为连续的高速客运骨架。" : "它把东西向城市群和既有纵向通道连接为更完整的网络。"}</span></div>
         <div className="encyclopedia-card"><b>通道百科</b><span>覆盖走向：{corridor.route}</span><span>独立区段：{corridorSegments.length} 个</span><span>实际铁路项目按区段拆分，便于逐段核对。</span></div>
         <div className="status-summary">
           <span><b>{corridorSegments.length}</b> 个独立区段</span>

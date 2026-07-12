@@ -52,6 +52,9 @@ button:focus-visible, input:focus-visible { outline: 3px solid rgba(35, 105, 216
 .rotate-icon { transform: rotate(90deg); }
 .about-button { border: 1px solid #d6dce1; background: #fff; }
 .topbar-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+.text-action { min-height: 38px; padding: 0 12px; border: 1px solid #cfd7de; border-radius: 19px; background: #fff; color: #2a608f; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.compare-trigger { width: 40px; height: 40px; border: 1px solid #cfd7de; background: #fff; color: #2a608f; }
+.compare-trigger.is-active { color: #fff; border-color: var(--blue); background: var(--blue); }
 .language-button { min-height: 38px; padding: 0 11px; border: 1px solid #cfd7de; border-radius: 19px; background: #fff; color: #2a608f; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
 
 .corridor-strip { position: absolute; z-index: 900; top: var(--topbar-height); left: 0; right: 0; height: var(--strip-height); display: grid; grid-template-rows: 1fr 1fr; gap: 2px; padding: 5px 18px; background: rgba(250,249,246,.94); border-bottom: 1px solid rgba(190,198,206,.6); backdrop-filter: blur(12px); }
@@ -65,7 +68,8 @@ button:focus-visible, input:focus-visible { outline: 3px solid rgba(35, 105, 216
 .corridor-strip button i { width: 9px; height: 9px; border-radius: 50%; background: var(--corridor, #73808e); }
 .corridor-strip button.is-active { border-color: #1e6dd6; background: #eaf3ff; color: #155ab8; font-weight: 650; }
 
-.map-stage { position: absolute; inset: calc(var(--topbar-height) + var(--strip-height)) 0 0; background: #dbeaf4; }
+.map-stage { position: absolute; inset: var(--topbar-height) 0 0; background: #dbeaf4; }
+.map-stage.with-corridors { inset-top: calc(var(--topbar-height) + var(--strip-height)); top: calc(var(--topbar-height) + var(--strip-height)); }
 .map { position: absolute; inset: 0; background: #dfeef7; touch-action: none; }
 .leaflet-container { font-family: inherit; }
 .leaflet-control-zoom { border: 1px solid #ccd4dc !important; border-radius: 14px !important; overflow: hidden; box-shadow: 0 5px 20px rgba(30,47,64,.13) !important; }
@@ -89,6 +93,26 @@ button:focus-visible, input:focus-visible { outline: 3px solid rgba(35, 105, 216
 .station-mode button { min-height: 32px; border: 1px solid #cfd6dc; border-radius: 16px; background: #fff; cursor: pointer; }
 .station-mode button.is-active { color: #fff; border-color: var(--blue); background: var(--blue); font-weight: 700; }
 .map-credit { position: absolute; z-index: 500; right: 16px; bottom: 10px; padding: 5px 8px; border-radius: 8px; background: rgba(255,255,255,.72); color: #66727d; font-size: 11px; pointer-events: none; }
+
+.atlas-intro { position: absolute; z-index: 650; top: clamp(28px, 8vh, 90px); left: clamp(16px, 5vw, 72px); width: min(440px, calc(100% - 32px)); padding: 22px; border: 1px solid rgba(184, 202, 216, .88); border-radius: 22px; background: rgba(255,255,255,.94); box-shadow: 0 16px 50px rgba(28, 47, 64, .16); backdrop-filter: blur(12px); }
+.atlas-intro span { color: #177c76; font-size: 13px; font-weight: 800; }
+.atlas-intro h1 { margin: 8px 0; font-size: clamp(23px, 3vw, 36px); line-height: 1.15; letter-spacing: -.04em; }
+.atlas-intro p { margin: 0; color: #5e6d7a; line-height: 1.65; }
+.atlas-intro button { min-height: 44px; margin-top: 16px; padding: 0 16px; border: 0; border-radius: 22px; color: #fff; background: var(--teal); font-weight: 750; cursor: pointer; }
+
+.timeline-control { position: absolute; z-index: 710; right: max(16px, env(safe-area-inset-right)); bottom: clamp(38px, 6vh, 76px); width: min(410px, calc(100% - 32px)); padding: 12px 14px; border: 1px solid rgba(190,198,206,.85); border-radius: 18px; background: rgba(255,255,255,.94); box-shadow: 0 10px 34px rgba(32,46,60,.12); backdrop-filter: blur(15px); }
+.timeline-control > div:first-child { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.timeline-control b { color: #263d52; font-size: 14px; }.timeline-control span { color: #74808b; font-size: 12px; }
+.timeline-stops { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 10px; }
+.timeline-stops button { position: relative; display: grid; justify-items: center; gap: 5px; padding: 0; border: 0; color: #77838e; background: transparent; font-size: 12px; cursor: pointer; }
+.timeline-stops button::before { content: ""; position: absolute; z-index: -1; top: 5px; left: -50%; width: 100%; height: 2px; background: #d6dfe6; }.timeline-stops button:first-child::before { display: none; }
+.timeline-stops i { width: 12px; height: 12px; border: 3px solid #a8b4be; border-radius: 50%; background: #fff; }.timeline-stops button.is-active { color: #185caa; font-weight: 800; }.timeline-stops button.is-active i { border-color: var(--blue); background: var(--blue); }
+
+.compare-panel { position: absolute; z-index: 1050; top: 18px; right: 18px; width: min(600px, calc(100% - 36px)); max-height: calc(100% - 36px); overflow: auto; padding: 18px; border: 1px solid #c8d4de; border-radius: 22px; background: rgba(255,255,255,.97); box-shadow: 0 20px 60px rgba(24,42,58,.22); backdrop-filter: blur(18px); }
+.compare-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 800; }.compare-heading span { display: flex; align-items: center; gap: 8px; font-size: 18px; }.compare-heading button { width: 34px; height: 34px; border: 0; border-radius: 50%; background: #eef2f5; cursor: pointer; }
+.compare-panel > p { margin: 9px 0 14px; color: #647481; font-size: 13px; line-height: 1.55; }
+.compare-choice { display: flex; flex-wrap: wrap; gap: 7px; }.compare-choice button { display: flex; align-items: center; gap: 6px; min-height: 34px; padding: 5px 10px; border: 1px solid #d6dce1; border-radius: 17px; background: #fff; cursor: pointer; }.compare-choice button i { width: 8px; height: 8px; border-radius: 50%; background: var(--corridor); }.compare-choice button.is-active { border-color: var(--corridor); background: #edf5ff; font-weight: 750; }
+.compare-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; }.compare-card { border-top: 4px solid var(--compare); border-radius: 13px; padding: 12px; background: #f5f8fa; }.compare-card > span { color: #4e6274; font-size: 12px; font-weight: 700; }.compare-card h3 { margin: 5px 0; font-size: 18px; }.compare-card p { min-height: 64px; margin: 0; color: #5c6c79; font-size: 12px; line-height: 1.5; }.compare-card > div { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }.compare-card small { display: inline-flex; align-items: center; gap: 4px; color: #556573; }.compare-card small i { width: 7px; height: 7px; border-radius: 50%; }
 
 .detail-sheet { --sheet-height: 304px; position: absolute; z-index: 1100; left: clamp(14px, 15vw, 230px); right: clamp(14px, 15vw, 230px); bottom: max(12px, env(safe-area-inset-bottom)); height: var(--sheet-drag-height, var(--sheet-height)); max-height: min(calc(100vh - 150px), 55vh); display: grid; grid-template-rows: 28px minmax(0, 1fr) auto; border: 1px solid rgba(187,195,203,.88); border-radius: 26px; background: var(--surface); box-shadow: 0 22px 70px rgba(26,42,58,.2); backdrop-filter: blur(18px); overflow: hidden; transition: height .25s ease; }
 .detail-sheet.snap-collapsed { --sheet-height: 84px; }
@@ -124,6 +148,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid rgba(35, 105, 216
 .aliases { margin: 8px 0; color: #6b7782; font-size: 13px; }
 .encyclopedia-card { display: grid; gap: 4px; margin: 12px 0; padding: 10px 12px; border: 1px solid #dbe5ec; border-radius: 12px; background: #f5f9fc; color: #526577; font-size: 12px; line-height: 1.5; }
 .encyclopedia-card b { color: #2a608f; font-size: 13px; }
+.why-card { display: grid; gap: 4px; margin: 12px 0; padding: 10px 12px; border-left: 4px solid #188c82; border-radius: 0 12px 12px 0; background: #effaf7; color: #49675f; font-size: 13px; line-height: 1.55; }.why-card b { color: #087a70; }
 .feedback-button { width: 100%; min-height: 42px; margin-top: 16px; border: 1px dashed #7b9bc5; border-radius: 12px; color: #245a9c; background: #f5f9ff; font-weight: 700; cursor: pointer; }
 .feedback-button:hover { background: #eaf3ff; }
 .feedback-modal { position: relative; width: min(620px, 100%); max-height: 88vh; overflow: auto; padding: 28px; border-radius: 24px; background: #fff; box-shadow: 0 30px 90px rgba(10,20,30,.3); }
@@ -169,8 +194,10 @@ button:focus-visible, input:focus-visible { outline: 3px solid rgba(35, 105, 216
   .brand { font-size: 19px; }
   .brand span { max-width: 48vw; overflow: hidden; text-overflow: ellipsis; }
   .topbar-actions { grid-column: 2; grid-row: 1; }
+  .text-action { display: none; }
   .search { grid-column: 1 / -1; grid-row: 2; height: 48px; }
   .axis-switch { position: absolute; z-index: 950; top: calc(var(--topbar-height) + var(--strip-height) + 10px); left: 50%; transform: translateX(-50%); box-shadow: 0 7px 22px rgba(30,45,60,.14); }
+  .map-stage:not(.with-corridors) .axis-switch { top: calc(var(--topbar-height) + 10px); }
   .axis-switch button { min-width: 66px; height: 38px; }
   .corridor-strip { padding-left: 8px; padding-right: 8px; }
   .corridor-row { grid-template-columns: 50px minmax(0, 1fr); gap: 6px; }
@@ -181,6 +208,9 @@ button:focus-visible, input:focus-visible { outline: 3px solid rgba(35, 105, 216
   .legend-body label { min-height: 26px; font-size: 12px; }
   .legend-body input { width: 16px; height: 16px; }
   .map-credit { display: none; }
+  .atlas-intro { top: 68px; padding: 18px; }.atlas-intro h1 { font-size: 26px; }
+  .timeline-control { right: 10px; bottom: clamp(74px, 11vh, 106px); width: min(390px, calc(100% - 20px)); }.timeline-control b { font-size: 13px; }
+  .compare-panel { top: 12px; right: 10px; width: calc(100% - 20px); }.compare-cards { grid-template-columns: 1fr; }.compare-card p { min-height: 0; }
   .detail-sheet { --sheet-height: min(44vh, 380px); left: 0; right: 0; bottom: 0; border-radius: 24px 24px 0 0; max-height: 68vh; border-left: 0; border-right: 0; border-bottom: 0; }
   .detail-sheet.snap-full { --sheet-height: min(56vh, 470px); }
   .detail-sheet.snap-collapsed { --sheet-height: 82px; }

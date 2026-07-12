@@ -10,7 +10,7 @@ When implementing from a selected generated mock, treat that image as the source
 
 - Use the selected touch-first map concept: the map is the primary surface and details open in a bottom sheet.
 - Support desktop, phone, mouse, keyboard, touch, pinch zoom, and large tap targets.
-- First tap on an unseen railway segment shows its parent national corridor; a second tap shows the segment. Previously opened segments go directly to segment detail.
+- A tap on a railway segment opens that segment directly. Corridor buttons open the national-corridor overview; the detail sheet keeps a visible switch between the two levels.
 - Keep a visible button that switches between corridor detail and segment detail.
 - Search must cover railway lines, passenger stations, and railway junction posts.
 - Do not show source links in the main interface yet; keep source metadata in the maintainable data files and documentation.

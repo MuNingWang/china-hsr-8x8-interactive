@@ -17,7 +17,14 @@ function segmentColor(segment, activeCorridorId) {
   return corridorById.get(id)?.color ?? "#65738c";
 }
 
-const MapView = forwardRef(function MapView({ axis, statuses, activeCorridorId, selectedSegmentId, detailType, stationMode, onSegmentClick, onStationClick, onJunctionClick }, ref) {
+function visibleInYear(segment, year) {
+  if (year >= 2035) return true;
+  if (segment.status !== "operating") return year >= 2026;
+  const match = String(segment.opened ?? "").match(/(19|20)\d{2}/);
+  return !match || Number(match[0]) <= year;
+}
+
+const MapView = forwardRef(function MapView({ axis, statuses, activeCorridorId, compareCorridorIds = [], selectedSegmentId, detailType, stationMode, timelineYear, onSegmentClick, onStationClick, onJunctionClick }, ref) {
   const hostRef = useRef(null);
   const mapRef = useRef(null);
   const layerRef = useRef(null);
@@ -96,17 +103,18 @@ const MapView = forwardRef(function MapView({ axis, statuses, activeCorridorId, 
     const corridor = activeCorridorId ? corridorById.get(activeCorridorId) : null;
     const axisIds = new Set(data.corridors.filter((item) => axis === "all" || item.axis === axis).map((item) => item.id));
 
-    const visible = data.segments.filter((segment) => statuses.has(segment.status) && segment.corridorIds.some((id) => axisIds.has(id)));
+    const visible = data.segments.filter((segment) => statuses.has(segment.status) && visibleInYear(segment, timelineYear) && segment.corridorIds.some((id) => axisIds.has(id)));
     for (const segment of visible) {
       const isSelected = detailType === "segment" && segment.id === selectedSegmentId;
-      const isActiveCorridor = detailType === "corridor" && activeCorridorId && segment.corridorIds.includes(activeCorridorId);
-      const isDimmed = corridor && !segment.corridorIds.includes(corridor.id);
-      const color = segmentColor(segment, activeCorridorId);
+      const isActiveCorridor = (detailType === "corridor" && activeCorridorId && segment.corridorIds.includes(activeCorridorId)) || compareCorridorIds.some((id) => segment.corridorIds.includes(id));
+      const isDimmed = (corridor && !segment.corridorIds.includes(corridor.id)) || (compareCorridorIds.length === 2 && !compareCorridorIds.some((id) => segment.corridorIds.includes(id)));
+      const compareId = compareCorridorIds.find((id) => segment.corridorIds.includes(id));
+      const color = segmentColor(segment, compareId ?? activeCorridorId);
       const path = projectPath(segmentCoordinates(segment));
       const style = statusMeta[segment.status];
       const line = L.polyline(path, {
         color,
-        weight: isSelected ? 6.5 : isActiveCorridor ? 5.2 : 3.2,
+        weight: isSelected ? 6.5 : isActiveCorridor ? 5.5 : 3.2,
         opacity: isDimmed ? 0.12 : 0.84,
         dashArray: style.dash,
         lineCap: "round",
@@ -167,7 +175,7 @@ const MapView = forwardRef(function MapView({ axis, statuses, activeCorridorId, 
       marker.on("mouseout", () => { marker.setStyle({ radius: 5, weight: 2 }); marker.closeTooltip(); });
       marker.on("click", (event) => { L.DomEvent.stopPropagation(event); onJunctionClick(post.id); });
     }
-  }, [axis, statuses, activeCorridorId, selectedSegmentId, detailType, stationMode, zoomLevel, onSegmentClick, onStationClick, onJunctionClick]);
+  }, [axis, statuses, activeCorridorId, compareCorridorIds, selectedSegmentId, detailType, stationMode, timelineYear, zoomLevel, onSegmentClick, onStationClick, onJunctionClick]);
 
   return <div className="map" ref={hostRef} aria-label="中国高铁八纵八横互动地图" />;
 });
