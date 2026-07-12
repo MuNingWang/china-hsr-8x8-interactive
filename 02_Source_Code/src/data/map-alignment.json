@@ -1,0 +1,21 @@
+{
+  "version": "2026-07-10-city-mark-calibration",
+  "description": "Display-only calibration anchors read from the unmodified MNR standard-map JPG. targetX/targetY are source-image pixels.",
+  "anchors": [
+    {"id":"urumqi","lat":43.864,"lng":87.530,"targetX":1610,"targetY":1858},
+    {"id":"lanzhou","lat":36.067,"lng":103.751,"targetX":3020,"targetY":3050},
+    {"id":"xian","lat":34.378,"lng":108.939,"targetX":3680,"targetY":3230},
+    {"id":"chengdu","lat":30.628,"lng":104.141,"targetX":3190,"targetY":3660},
+    {"id":"kunming","lat":24.880,"lng":102.862,"targetX":3090,"targetY":4440},
+    {"id":"beijing","lat":39.865,"lng":116.379,"targetX":4401,"targetY":2436},
+    {"id":"harbin","lat":45.707,"lng":126.585,"targetX":5220,"targetY":1508},
+    {"id":"nanjing","lat":31.970,"lng":118.791,"targetX":4790,"targetY":3440},
+    {"id":"shanghai","lat":31.197,"lng":121.327,"targetX":5095,"targetY":3445},
+    {"id":"guangzhou","lat":22.990,"lng":113.269,"targetX":4108,"targetY":4665},
+    {"id":"haikou","lat":19.986,"lng":110.339,"targetX":3940,"targetY":5105}
+    ,{"id":"yinchuan","lat":38.492,"lng":106.173,"targetX":3290,"targetY":2670}
+    ,{"id":"chongqing","lat":29.608,"lng":106.550,"targetX":3427,"targetY":3854}
+    ,{"id":"shenzhen","lat":22.610,"lng":114.029,"targetX":4358,"targetY":4738}
+    ,{"id":"hong-kong","lat":22.304,"lng":114.165,"targetX":4376,"targetY":4784}
+  ]
+}

@@ -1,0 +1,5 @@
+02_Source_Code/node_modules/
+02_Source_Code/.vite/
+02_Source_Code/dist/server/node_modules/
+*.log
+.DS_Store
