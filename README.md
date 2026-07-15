@@ -2,7 +2,7 @@
 
 > 把“八纵八横”从一张静态线路图，变成可以搜索、点击、核对和学习的离线地图。
 
-[![Open offline HTML](https://img.shields.io/badge/Open-Offline_HTML-0b7285)](01_Interactive_Map/index.html) [![Live Demo](https://img.shields.io/badge/Live-GitHub_Pages-24292f)](https://bi1xro.github.io/china-hsr-8x8-interactive/)
+[![Open offline HTML](https://img.shields.io/badge/Open-Offline_HTML-0b7285)](01_Interactive_Map/index.html) [![Live Demo](https://img.shields.io/badge/Live-GitHub_Pages-24292f)](https://muningwang.github.io/china-hsr-8x8-interactive/)
 
 **中文（默认）** · [English](README.en.md) · [日本語](README.ja.md)
 
@@ -12,7 +12,7 @@
 2. 点线路、车站或线路所；也可以在顶部搜索。
 3. 点右上角语言按钮，在中文、English、日本語之间切换。
 
-不需要安装软件、不需要启动服务器、不需要联网。在线版本：<https://bi1xro.github.io/china-hsr-8x8-interactive/>
+不需要安装软件、不需要启动服务器、不需要联网。在线版本：<https://muningwang.github.io/china-hsr-8x8-interactive/>
 
 ## 它能做什么
 
@@ -29,8 +29,8 @@
 推荐这样整理：
 
 ```text
-问题A  https://bi1xro.github.io/china-hsr-8x8-interactive/#issue=...
-问题B  https://bi1xro.github.io/china-hsr-8x8-interactive/#issue=...
+问题A  https://muningwang.github.io/china-hsr-8x8-interactive/#issue=...
+问题B  https://muningwang.github.io/china-hsr-8x8-interactive/#issue=...
 ```
 
 每个问题最好补充：问题位置、现在看到的情况、你认为应该是什么。请不要发送密码、身份证号等敏感信息。
@@ -60,8 +60,8 @@ pnpm build
 
 ## 在线地址 / Live URLs
 
-- Repository: <https://github.com/bi1xro/china-hsr-8x8-interactive>
-- GitHub Pages: <https://bi1xro.github.io/china-hsr-8x8-interactive/>
+- Repository: <https://github.com/MuNingWang/china-hsr-8x8-interactive>
+- GitHub Pages: <https://MuNingWang.github.io/china-hsr-8x8-interactive/>
 - Feedback: `bi1xro@163.com`
 
 ## 许可与地图说明

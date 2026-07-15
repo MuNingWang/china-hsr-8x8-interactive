@@ -8,15 +8,15 @@
 
 Open [`01_Interactive_Map/index.html`](01_Interactive_Map/index.html) directly. Search or click corridors, sections, stations and junctions. The app starts in Chinese; use the language button to cycle through 中文, English and 日本語.
 
-Offline demo: `01_Interactive_Map/index.html` · Live demo: <https://bi1xro.github.io/china-hsr-8x8-interactive/>
+Offline demo: `01_Interactive_Map/index.html` · Live demo: <https://MuNingWang.github.io/china-hsr-8x8-interactive/>
 
 ## Feedback
 
 Feedback is intentionally copy-only: click “Copy issue address” in the detail panel and email a grouped list to **bi1xro@163.com**.
 
 ```text
-Issue A  https://bi1xro.github.io/china-hsr-8x8-interactive/#issue=...
-Issue B  https://bi1xro.github.io/china-hsr-8x8-interactive/#issue=...
+Issue A  https://MuNingWang.github.io/china-hsr-8x8-interactive/#issue=...
+Issue B  https://MuNingWang.github.io/china-hsr-8x8-interactive/#issue=...
 ```
 
 Please include the location, current behavior, and expected correction. No automatic upload is used.

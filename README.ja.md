@@ -8,15 +8,15 @@
 
 [`01_Interactive_Map/index.html`](01_Interactive_Map/index.html) を直接開いてください。回廊、区間、駅、分岐点を検索・クリックできます。初期言語は中国語で、言語ボタンから中文・English・日本語を切り替えられます。
 
-オンライン版：<https://bi1xro.github.io/china-hsr-8x8-interactive/>
+オンライン版：<https://MuNingWang.github.io/china-hsr-8x8-interactive/>
 
 ## 問題報告
 
 詳細パネルの「問題のアドレスをコピー」を押し、複数の問題をまとめて **bi1xro@163.com** に送ってください。
 
 ```text
-問題A  https://bi1xro.github.io/china-hsr-8x8-interactive/#issue=...
-問題B  https://bi1xro.github.io/china-hsr-8x8-interactive/#issue=...
+問題A  https://MuNingWang.github.io/china-hsr-8x8-interactive/#issue=...
+問題B  https://MuNingWang.github.io/china-hsr-8x8-interactive/#issue=...
 ```
 
 問題の位置、現在の状態、希望する修正内容も書いてください。自動アップロードはありません。
